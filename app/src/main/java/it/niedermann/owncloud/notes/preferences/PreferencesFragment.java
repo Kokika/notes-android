@@ -117,6 +117,16 @@ public class PreferencesFragment extends PreferenceFragmentCompat implements Bra
         });
 
         enableDirectEditorPref = findPreference(getString(R.string.pref_key_enable_direct_edit));
+
+        Preference folderSettingsPref = findPreference("folder_settings");
+        if (folderSettingsPref != null) {
+            folderSettingsPref.setOnPreferenceClickListener(preference -> {
+                Intent intent = new Intent(requireActivity(),
+                        it.niedermann.owncloud.notes.settings.FolderSettingsActivity.class);
+                startActivity(intent);
+                return true;
+            });
+        }
     }
 
 

@@ -103,6 +103,13 @@
             android:theme="@style/AppTheme.NoActionBar" />
 
         <activity
+            android:name=".settings.FolderSettingsActivity"
+            android:exported="false"
+            android:label="@string/folder_settings"
+            android:parentActivityName=".preferences.PreferencesActivity"
+            android:theme="@style/AppTheme.NoActionBar" />
+
+        <activity
             android:name=".preferences.PreferencesActivity"
             android:label="@string/action_settings"
             android:configChanges="orientation|screenSize"
