@@ -32,10 +32,14 @@ import com.nextcloud.android.sso.exceptions.NoCurrentAccountSelectedException;
 import com.nextcloud.android.sso.helper.SingleAccountHelper;
 import com.nextcloud.android.sso.model.SingleSignOnAccount;
 
+import android.content.SharedPreferences;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.Objects;
 
 import it.niedermann.android.sharedpreferences.SharedPreferenceBooleanLiveData;
@@ -333,7 +337,17 @@ public class EditNoteActivity extends LockedActivity implements BaseNoteFragment
         if (content == null) {
             content = "";
         }
-        final var newNote = new Note(null, Calendar.getInstance(), NoteUtil.generateNonEmptyNoteTitle(content, this), content, categoryTitle, favorite, null, false, false);
+        String title = NoteUtil.generateNonEmptyNoteTitle(content, this);
+
+        SharedPreferences sharedPreferences = getSharedPreferences("folder_settings", MODE_PRIVATE);
+        String defaultNoteName = sharedPreferences.getString(categoryTitle, "");
+
+        if (!defaultNoteName.isEmpty()) {
+            SimpleDateFormat sdf = new SimpleDateFormat(defaultNoteName);
+            title = sdf.format(new Date());
+        }
+
+        final var newNote = new Note(null, Calendar.getInstance(), title, content, categoryTitle, favorite, null, false, false);
         fragment = getNewNoteFragment(newNote);
         replaceFragment();
     }

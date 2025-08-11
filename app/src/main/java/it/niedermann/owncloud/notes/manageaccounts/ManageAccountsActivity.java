@@ -127,7 +127,7 @@ public class ManageAccountsActivity extends LockedActivity implements IManageAcc
                 R.string.settings_notes_path_description,
                 R.string.settings_notes_path_success,
                 NotesSettings::getNotesPath,
-                property -> new NotesSettings(property, null)
+                property -> new NotesSettings(property, null, null)
         );
     }
 
@@ -137,7 +137,7 @@ public class ManageAccountsActivity extends LockedActivity implements IManageAcc
                 R.string.settings_file_suffix_description,
                 R.string.settings_file_suffix_success,
                 NotesSettings::getFileSuffix,
-                property -> new NotesSettings(null, property)
+                property -> new NotesSettings(null, property, null)
         );
     }
 

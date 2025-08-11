@@ -13,6 +13,7 @@
     <string name="action_create">New note</string>
     <string name="welcome_text">Welcome to %1$s</string>
     <string name="action_settings">Settings</string>
+    <string name="folder_settings">Folder Settings</string>
     <string name="action_trashbin">Deleted notes</string>
     <string name="action_search">Search</string>
     <string name="action_sorting_method">Sorting method</string>

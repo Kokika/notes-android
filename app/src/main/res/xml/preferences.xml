@@ -113,4 +113,13 @@
             android:title="@string/settings_prevent_screen_capture" />
     </it.niedermann.owncloud.notes.branding.BrandedPreferenceCategory>
 
+    <it.niedermann.owncloud.notes.branding.BrandedPreferenceCategory
+        app:title="@string/folder_settings">
+
+        <Preference
+            android:key="folder_settings"
+            android:title="@string/folder_settings" />
+
+    </it.niedermann.owncloud.notes.branding.BrandedPreferenceCategory>
+
 </PreferenceScreen>

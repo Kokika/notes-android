@@ -19,9 +19,14 @@ public class NotesSettings {
     @Nullable
     private String fileSuffix;
 
-    public NotesSettings(@Nullable String notesPath, @Nullable String fileSuffix) {
+    @Expose
+    @Nullable
+    private String defaultNoteName;
+
+    public NotesSettings(@Nullable String notesPath, @Nullable String fileSuffix, @Nullable String defaultNoteName) {
         this.notesPath = notesPath;
         this.fileSuffix = fileSuffix;
+        this.defaultNoteName = defaultNoteName;
     }
 
     @Nullable
@@ -40,5 +45,14 @@ public class NotesSettings {
 
     public void setFileSuffix(@Nullable String fileSuffix) {
         this.fileSuffix = fileSuffix;
+    }
+
+    @Nullable
+    public String getDefaultNoteName() {
+        return defaultNoteName;
+    }
+
+    public void setDefaultNoteName(@Nullable String defaultNoteName) {
+        this.defaultNoteName = defaultNoteName;
     }
 }
